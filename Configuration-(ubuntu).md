@@ -1,0 +1,27 @@
+# Dependencies
+In order to run dependencies run:
+```console
+apt install -y auditd libaudit1 libauparse0
+```
+
+# Configuration of rules
+In order to configure rules run to put a watch on `/dir`:
+```console
+sudo auditctl -a exit,always  -F dir=/dir -F perm=w -F key=WRITE \
+sudo auditctl -a exit,always  -F dir=/dir -F perm=4 -F key=READ
+```
+# Configuration of output channel
+In `/etc/audit/plugin.d/dispatcher.conf`:
+```
+active = yes
+direction = out
+path = builtin_af_unix
+type = builtin
+args = 0640 /var/run/dispatcher.conf
+format = string
+```
+Now you should restart the daemon:
+```console
+sudo augenrules \
+sudo systemctl restart auditd
+```
