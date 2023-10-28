@@ -7,8 +7,8 @@ apt install -y auditd libaudit1 libauparse0
 # Configuration of rules
 In order to configure rules run to put a watch on `/dir`:
 ```console
-sudo auditctl -a exit,always  -F dir=/dir -F perm=w -F key=WRITE \
-sudo auditctl -a exit,always  -F dir=/dir -F perm=4 -F key=READ
+sudo auditctl -a exit,always  -F dir=/dir -F perm=w -F key=WRITE &&
+sudo auditctl -a exit,always  -F dir=/dir -F perm=r -F key=READ
 ```
 # Configuration of output channel
 In `/etc/audit/plugin.d/dispatcher.conf`:
