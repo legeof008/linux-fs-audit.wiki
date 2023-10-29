@@ -1,7 +1,7 @@
 # Dependencies
 In order to run dependencies run:
 ```console
-apt install -y auditd libaudit1 libauparse0
+apt install -y auditd libaudit1 libauparse0 libssl-dev
 ```
 
 # Configuration of rules
