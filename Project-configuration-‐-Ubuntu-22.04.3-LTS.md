@@ -10,3 +10,23 @@ cargo build --release --verbose
 ## Running in the test enviroment
 For further information consult [this article](https://github.com/legeof008/linux-fs-audit/wiki/Development-setup-%E2%80%90-Ubuntu-22.04.3-LTS).
 The most important step is running the built executable with `superuser` privileges, in order to connect to a `Unix` socket, which is a default method of communication with `audit daemon` in real-time.
+
+## Running the application with app-specific settings
+In order to run the application, within the same directory as the program, `settings.json` has to be present.
+Directory view:
+```console
+./
+    -> ./settings.json (settings)
+    -> ./linux-fs-audit (executable)
+```
+It's contents should be:
+```json
+{
+  "dispatcher_directory":"{ path to dispatcher/unix socket }",
+  "view_mode": "{ Mock/Http }",
+  "http_destination": "{ http path to the receiver application }"
+}
+```
+* `dispatcher_directory` is the directory of the unix socket, configured as output by auditd
+* `view_mode` is the API output direction setting, which will be triggered by observing an action
+* `http_destination` will be the destination to which in `Http` `view_mode`, information will be sent to
