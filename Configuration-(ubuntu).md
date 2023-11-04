@@ -17,7 +17,7 @@ active = yes
 direction = out
 path = builtin_af_unix
 type = builtin
-args = 0640 /var/run/dispatcher.conf
+args = 0640 /var/run/dispatcher
 format = string
 ```
 Now you should restart the daemon:
