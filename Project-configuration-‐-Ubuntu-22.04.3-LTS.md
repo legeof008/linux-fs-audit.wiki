@@ -22,6 +22,7 @@ Directory view:
 It's contents should be:
 ```json
 {
+  "log_level": "{ Debug/Info }",
   "dispatcher_directory":"{ path to dispatcher/unix socket }",
   "view_mode": "{ Mock/Http/Sqlite }",
   "view_mode": "Sqlite",
@@ -33,6 +34,7 @@ It's contents should be:
   }
 }
 ```
+* `log_level`: is the lowest priority level of log messages which will be printed out by the logger by default.
 * `dispatcher_directory` is the directory of the unix socket, configured as output by auditd
 * `view_mode` is the API output direction setting, which will be triggered by observing an action
 * `http_destination` will be the destination to which in `Http` `view_mode`, information will be sent to
