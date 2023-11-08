@@ -23,10 +23,17 @@ It's contents should be:
 ```json
 {
   "dispatcher_directory":"{ path to dispatcher/unix socket }",
-  "view_mode": "{ Mock/Http }",
-  "http_destination": "{ http path to the receiver application }"
+  "view_mode": "{ Mock/Http/Sqlite }",
+  "view_mode": "Sqlite",
+  "http_settings": {
+    "http_destination": "localhost:8085"
+  },
+  "sqlite_settings": {
+    "db_path": "{ path to .sqlite db}"
+  }
 }
 ```
 * `dispatcher_directory` is the directory of the unix socket, configured as output by auditd
 * `view_mode` is the API output direction setting, which will be triggered by observing an action
 * `http_destination` will be the destination to which in `Http` `view_mode`, information will be sent to
+* `db_path` will be the destination on your file system of the `sqlite` db file, if it does not exist, program will create it for you with the correct schema.
