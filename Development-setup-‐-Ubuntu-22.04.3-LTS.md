@@ -10,6 +10,10 @@ In order to configure rules run to put a watch on `/dir`:
 sudo auditctl -a exit,always  -F dir=/dir -F perm=w -F key=WRITE &&
 sudo auditctl -a exit,always  -F dir=/dir -F perm=r -F key=READ
 ```
+One of the artifacts on the release page is a script for each automatic configuration, just set up `AU_FS_DIR` env variable. For example :
+```console
+export AU_FS_DIR=/home
+``` 
 # Configuration of output channel
 In `/etc/audit/plugin.d/dispatcher.conf`:
 ```
