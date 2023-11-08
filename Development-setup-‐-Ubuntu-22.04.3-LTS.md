@@ -1,7 +1,7 @@
 # Dependencies
 In order to run dependencies run:
 ```console
-apt install -y auditd libaudit1 libauparse0 libssl-dev libsqlite3-dev
+apt install -y auditd libaudit1 libauparse0 libssl-dev libsqlite3-dev libsqlite3-dev
 ```
 
 # Configuration of rules
